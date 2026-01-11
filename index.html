@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Studio | Social Media Marketing Agency</title>
+    
+    <!-- SEO & Social Sharing -->
+    <meta name="description" content="A creative social media marketing agency for Nova Studio, focusing on growing brands, creating engaging content, and driving digital results." />
+    <meta name="keywords" content="social media marketing, digital marketing, content creation, brand growth, nova studio, marketing agency">
+    <meta name="author" content="Nova Studio">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://novastudio.example.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://novastudio.example.com/">
+    <meta property="og:title" content="Nova Studio | Social Media Marketing Agency">
+    <meta property="og:description" content="A creative social media marketing agency for Nova Studio, focusing on growing brands, creating engaging content, and driving digital results.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1554672408-730436b60dde?q=80&w=1200&auto=format&fit=crop">
+    <meta property="og:site_name" content="Nova Studio">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://novastudio.example.com/">
+    <meta name="twitter:title" content="Nova Studio | Social Media Marketing Agency">
+    <meta name="twitter:description" content="A creative social media marketing agency for Nova Studio, focusing on growing brands, creating engaging content, and driving digital results.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1554672408-730436b60dde?q=80&w=1200&auto=format&fit=crop">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+      @keyframes marquee {
+        '0%': { transform: 'translateX(0%)' },
+        '100%': { transform: 'translateX(-100%)' },
+      }
+      @keyframes marquee-reverse {
+        '0%': { transform: 'translateX(-100%)' },
+        '100%': { transform: 'translateX(0%)' },
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes wordReveal {
+        from { 
+            opacity: 0;
+            filter: blur(5px);
+            transform: translateY(15px) scale(0.95);
+        }
+        to { 
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0) scale(1);
+        }
+      }
+
+      .animate-word-reveal {
+        display: inline-block;
+        opacity: 0; /* Set initial state for animation */
+        animation: wordReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .page-transition {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+      }
+
+      /* Scroll-triggered animation */
+      .scroll-fade-in-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+      .scroll-fade-in-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Animated Hamburger Icon */
+      .hamburger {
+        padding: 15px;
+        cursor: pointer;
+        display: inline-block;
+        overflow: hidden;
+      }
+      .hamburger-box {
+        width: 30px;
+        height: 24px;
+        position: relative;
+      }
+      .hamburger-inner {
+        width: 100%;
+        height: 2px;
+        background-color: #111827; /* dark */
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        transition: background-color 0s 0.13s linear;
+      }
+      .hamburger-inner::before,
+      .hamburger-inner::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #111827; /* dark */
+        transition: transform 0.2s 0.13s ease-in-out;
+      }
+      .hamburger-inner::before {
+        top: -10px;
+      }
+      .hamburger-inner::after {
+        bottom: -10px;
+      }
+      .hamburger.is-active .hamburger-inner {
+        background-color: transparent;
+      }
+      .hamburger.is-active .hamburger-inner::before {
+        transform: translateY(10px) rotate(45deg);
+      }
+      .hamburger.is-active .hamburger-inner::after {
+        transform: translateY(-10px) rotate(-45deg);
+      }
+      
+      /* Hide default cursor for custom cursor experience on non-touch devices */
+      body.no-touch,
+      body.no-touch a,
+      body.no-touch button,
+      body.no-touch input,
+      body.no-touch textarea,
+      body.no-touch select,
+      body.no-touch [data-cursor-hover] {
+        cursor: none;
+      }
+      
+      /* --- Simple Dot Custom Cursor --- */
+      .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 24px; 
+        height: 24px;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        will-change: transform, opacity;
+        transition: opacity 0.3s ease;
+      }
+
+      .custom-cursor.visible {
+        opacity: 1;
+      }
+
+      .custom-cursor-inner {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #111827;
+        transition: transform 0.2s ease-out, background-color 0.2s ease-out, width 0.2s ease-out, height 0.2s ease-out;
+        will-change: transform;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      
+      .custom-cursor.hover .custom-cursor-inner {
+        transform: translate(-50%, -50%) scale(4);
+        background-color: rgba(139, 92, 246, 0.2);
+        width: 24px;
+        height: 24px;
+      }
+
+      .custom-cursor.click .custom-cursor-inner {
+        transform: translate(-50%, -50%) scale(0.8);
+        transition-duration: 0.1s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .no-touch body, .no-touch a, .no-touch button, .no-touch input, .no-touch textarea, .no-touch select, .no-touch [data-cursor-hover] {
+          cursor: auto;
+        }
+        .custom-cursor {
+          display: none;
+        }
+      }
+
+      /* Preloader */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        background-color: #F9FAFB; /* light */
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.5s ease-out 0.2s, visibility 0.5s ease-out 0.2s;
+      }
+      .preloader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.7; }
+      }
+      .preloader-logo {
+        animation: pulse 2s infinite ease-in-out;
+      }
+
+      /* Back to Top Button */
+      .back-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background-color: #111827; /* dark */
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.2s ease;
+        z-index: 1000;
+      }
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .back-to-top:hover, .back-to-top:focus-visible {
+        background-color: #8B5CF6; /* accent */
+        transform: scale(1.1);
+        outline: none;
+      }
+
+      /* Reusable Button */
+      .btn {
+        display: inline-block;
+        padding: 1rem 2rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-align: center;
+        font-size: 1.125rem;
+      }
+      .btn-primary {
+        background-color: transparent;
+        color: #8B5CF6; /* accent */
+        border: 2px solid #8B5CF6; /* accent */
+      }
+      .btn-primary:hover, .btn-primary:focus-visible {
+        background-color: #8B5CF6; /* accent */
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(139, 92, 246, 0.2);
+        outline: none; /* remove default focus outline */
+      }
+
+      /* Custom Scrollbar Styling */
+      /* For WebKit browsers like Chrome, Safari, Edge */
+      body::-webkit-scrollbar {
+        width: 12px;
+      }
+
+      body::-webkit-scrollbar-track {
+        background: #F9FAFB; /* 'light' color from tailwind config */
+      }
+
+      body::-webkit-scrollbar-thumb {
+        background-color: #E5E7EB; /* 'border' color from tailwind config */
+        border-radius: 20px;
+        border: 3px solid #F9FAFB; /* creates padding effect */
+      }
+
+      body::-webkit-scrollbar-thumb:hover {
+        background-color: #8B5CF6; /* 'accent' color from tailwind config */
+      }
+
+      /* For Firefox */
+      html {
+        scrollbar-width: thin;
+        scrollbar-color: #8B5CF6 #F9FAFB; /* thumb color, track color */
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              white: '#FFFFFF',
+              light: '#F9FAFB', // gray-50
+              'light-accent': '#F5F3FF', // violet-50
+              primary: '#FFFFFF',
+              secondary: '#6B7280', // gray-500
+              dark: '#111827', // gray-900
+              accent: '#8B5CF6', // violet-500
+              'accent-secondary': '#14B8A6', // teal-500
+              border: '#E5E7EB', // gray-200
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Poppins', 'serif'], // Used for headings
+            },
+            animation: {
+              'marquee': 'marquee 40s linear infinite',
+              'marquee-reverse': 'marquee-reverse 40s linear infinite',
+            },
+            boxShadow: {
+              'subtle': '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)',
+              'medium': '0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07)',
+            }
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
